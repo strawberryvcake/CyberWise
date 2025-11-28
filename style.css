@@ -1,0 +1,264 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Baloo+2:wght@400;700;800&family=Poppins:wght@300;400;600&family=Rubik:wght@700&display=swap');
+
+:root{
+	/* theme colors: green + bright yellow, subtle navy for nav buttons */
+	--bg: #ffffff; /* base white (striped overlay below) */
+	--surface: #ffffff;
+	--text: #12221a; /* dark green-ish text */
+	--muted: #556b57;
+	--brand: #1fb24a; /* bright green */
+	--accent: #ffd400; /* bright yellow */
+	--nav-btn-bg: rgba(2,24,44,0.08); /* subtle navy for navbar buttons */
+	--nav-btn-text: #ffffff;
+	--nav-bg: #0f4d2f; /* dark green for navbar */
+	--nav-hover-pink: #ff6fb3; /* pink on hover */
+	--hover-purple: #d9b8ff; /* legacy */
+	--radius: 12px;
+}
+
+html,body{height:100%;}
+
+*{box-sizing:border-box}
+
+/* Smooth theme transitions */
+*{transition:background-color 220ms ease,color 220ms ease,border-color 220ms ease,box-shadow 220ms ease}
+
+body{
+	margin:0;
+	font-family: 'Century Gothic', CenturyGothic, AppleGothic, 'Poppins', Arial, sans-serif;
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	/* striped white background */
+	background-color:var(--bg);
+	/* default solid background (overridden per-page) */
+}
+
+/* Page-specific color variables */
+:root{
+	--pengantar-green: #e6ffea; /* light green stripe */
+	--pengantar-green-2: #bff7c9; /* slightly stronger */
+	--morale-yellow: #fff9d6; /* light yellow stripe */
+	--morale-yellow-2: #fff2a8;
+	--navy-base: #1e3a52; /* lighter blue */
+}
+
+/* Pengantar and Contact: green stripes */
+body.pengantar, body.contact{
+	background-color: var(--pengantar-green);
+}
+
+/* Morale and Kerajinan: yellow stripes */
+body.morale, body.kerajinan{
+	background-color: var(--morale-yellow);
+}
+
+/* Law and History: navy background with subtle white dots */
+body.law, body.history{
+	background-color: var(--navy-base);
+	color: #ecf7ff; /* slightly lighter text for contrast */
+}
+
+/* Ensure components that rely on var(--text) adjust on navy pages */
+body.law .article-title, body.history .article-title{color:#ffffff}
+
+/* playful chunky handwriting titles removed — revert to Baloo 2 */
+.article-title{font-family:'Fredoka One', 'Baloo 2', cursive; font-weight:700}
+
+/* Headings: Fredoka One, larger, rounded and bold */
+h1{font-family:'Fredoka One', 'Rubik', 'Baloo 2', sans-serif; font-weight:700; font-size:56px; margin:0 0 12px}
+h2{font-family:'Fredoka One', 'Rubik', 'Baloo 2', sans-serif; font-weight:700; font-size:36px; margin:0 0 10px}
+h3{font-family:'Fredoka One', 'Rubik', 'Baloo 2', sans-serif; font-weight:700; font-size:28px; margin:0 0 8px}
+
+header{
+	padding:28px 20px;
+	/* center the header contents horizontally and vertically */
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	min-height:120px; /* gives the header some vertical space */
+}
+
+/* Optional jumbotron utility: large, attention-grabbing header */
+.jumbotron{
+	/* a more generous vertical space */
+	padding:56px 20px;
+	min-height:220px;
+	/* soft visual separation to make the header pop */
+	background: linear-gradient(180deg, rgba(29,185,84,0.06), rgba(0,0,0,0));
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+/* larger title when header has jumbotron */
+header.jumbotron h1{font-size:72px}
+
+header h1{margin:0 0 6px;font-size:48px;line-height:1.05;letter-spacing:0.5px}
+header p{margin:0;color:var(--muted)}
+
+/* Top navigation, left-aligned with logo */
+nav{
+	position:fixed;
+	top:0;
+	left:0;
+	right:0;
+	height:72px;
+	display:flex;
+	align-items:center;
+	gap:16px;
+	padding:0 20px;
+	background: var(--nav-bg);
+	border-bottom:2px solid rgba(0,0,0,0.04);
+	box-shadow:0 6px 18px rgba(0,0,0,0.06);
+	z-index:1000;
+}
+
+nav .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff;font-weight:700}
+nav .nav-logo img{height:44px;width:auto;border-radius:6px}
+
+nav .nav-links{display:flex;gap:8px;align-items:center;margin-left:12px}
+
+nav .nav-links a{
+	color:var(--nav-btn-text);
+	background:var(--nav-btn-bg);
+	text-decoration:none;
+	padding:8px 14px;
+	border-radius:8px;
+	font-weight:600;
+	display:inline-block;
+	transition:transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+/* hover: change to pink and scale up */
+nav .nav-links a:hover, nav .nav-links a:focus{
+	background:var(--nav-hover-pink);
+	color:#ffffff;
+	transform:translateY(-4px) scale(1.06);
+	box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* active page: light green */
+nav .nav-links a.active{background:var(--brand);color:#fff}
+
+/* Contact button placed at far right of the navbar */
+nav .nav-contact{
+	margin-left:auto;
+	color:var(--nav-btn-text);
+	background:var(--nav-btn-bg);
+	text-decoration:none;
+	padding:8px 12px;
+	border-radius:8px;
+	font-weight:600;
+	display:flex;
+	align-items:center;
+	gap:8px;
+	transition:transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+nav .nav-contact svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none}
+
+nav .nav-contact:hover, nav .nav-contact:focus{
+	background:var(--nav-hover-pink);
+	color:#ffffff;
+	transform:translateY(-4px) scale(1.06);
+}
+
+nav .nav-contact.active{background:var(--brand);color:#fff}
+
+/* ensure page content starts below nav */
+body{padding-top:86px}
+
+.container{
+	max-width:1000px;
+	margin:28px auto;
+	background:var(--surface);
+	padding:28px;
+	border-radius:var(--radius);
+	box-shadow:0 6px 18px rgba(0,0,0,0.06);
+	border:1px solid rgba(0,0,0,0.04);
+}
+
+.article-title{font-size:32px;margin-bottom:10px;color:var(--text);font-family:'Baloo 2',cursive}
+.article-meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+
+/* Article image / figure placed under title + meta */
+.article-image{margin:0 0 20px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));}
+.article-image .article-img{display:block;width:100%;height:auto;object-fit:cover;max-height:480px}
+.article-image .article-caption{font-size:13px;color:var(--muted);padding:8px 12px;text-align:center;background:transparent;margin:0}
+
+@media(max-width:720px){
+	.article-image .article-img{max-height:260px}
+}
+
+/* paragraphs: justified with first-line indent */
+p, .container p{ text-align:justify; text-indent:1.2em; line-height:1.8; color:var(--text); font-family:'Poppins',sans-serif }
+
+.card{background:var(--surface);padding:18px;border-radius:10px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.03)}
+.accent{color:var(--accent)}
+.muted{color:var(--muted)}
+
+footer{color:var(--muted);text-align:center;padding:30px 10px;margin-top:30px}
+
+/* theme toggle utility (kept for other pages) */
+.theme-toggle{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;color:var(--text);cursor:pointer}
+
+/* Light theme overrides */
+[data-theme="light"]{
+	--bg:#f6f6f6;
+	--surface:#ffffff;
+	--muted:#666666;
+	--text:#111111;
+	--accent:#1DB954;
+}
+
+@media(max-width:720px){
+	.container{margin:18px;padding:18px}
+	.article-title{font-size:22px}
+	nav{padding:8px;overflow-x:auto;justify-content:flex-start}
+
+	/* scale down the header title on small screens */
+	header h1{font-size:32px}
+	/* make jumbotron headings fit better on very small screens */
+	header.jumbotron h1{font-size:40px}
+}
+
+/* Animated logo text in navbar */
+.nav-logo{font-family:'Fredoka One','Baloo 2','Century Gothic',sans-serif;color:#fff;font-size:20px;text-decoration:none}
+.nav-logo .logo-text{display:inline-block;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,#0ea5e9,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent;animation:logoGlow 3s ease-in-out infinite}
+@keyframes logoGlow{0%{transform:translateY(0) rotate(0deg);filter:brightness(1)}50%{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.15)}100%{transform:translateY(0) rotate(0deg);filter:brightness(1)}}
+
+/* Modern sleek hero title with color-change animation */
+.hero-title-modern{font-family:'Rubik','Century Gothic','Baloo 2',sans-serif;font-weight:800;font-size:3.2rem;letter-spacing:-0.8px;animation:colorShift 6s ease-in-out infinite;margin:0;line-height:1.1}
+@keyframes colorShift{0%{color:#1f2937}25%{color:#0ea5e9}50%{color:#8b5cf6}75%{color:#f59e0b}100%{color:#1f2937}}
+@media (max-width:576px){.hero-title-modern{font-size:2rem}}
+
+/* Scroll button */
+.scroll-btn{display:inline-block;margin-top:12px;padding:10px 20px;background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:all 200ms ease;font-family:'Poppins',sans-serif}
+.scroll-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(6,182,212,0.3)}
+
+/* Floating circular carousel */
+.carousel-circle-wrapper{width:280px;height:280px;margin:0 auto}
+.carousel-circle{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.15);animation:float 4s ease-in-out infinite}
+.carousel-circle .carousel-inner{height:100%;display:flex;align-items:center;justify-content:center}
+.carousel-circle .carousel-item{height:100%;display:flex;align-items:center;justify-content:center}
+.carousel-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+/* Animated image slots */
+.image-slot{width:100%;border-radius:12px;background:linear-gradient(135deg,rgba(6,182,212,0.2),rgba(14,165,233,0.2));display:flex;align-items:center;justify-content:center;animation:slotPulse 2s ease-in-out infinite;border:2px dashed rgba(6,182,212,0.4)}
+@keyframes slotPulse{0%{opacity:.6;transform:scale(0.98)}50%{opacity:1;transform:scale(1.02)}100%{opacity:.6;transform:scale(0.98)}}
+
+/* Circular carousel images (for Pengantar) */
+.carousel-img-circle{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block}
+.intro-carousel .carousel-inner{display:flex;align-items:center;justify-content:center}
+.intro-carousel .carousel-item{display:flex;align-items:center;justify-content:center;padding:12px}
+
+/* Global side ornaments (animated shapes on page sides) */
+.side-ornaments{position:fixed;top:96px;right:12px;width:120px;height:calc(100% - 160px);pointer-events:none;z-index:600;display:flex;flex-direction:column;gap:18px;align-items:center}
+.side-ornaments .o{width:48px;height:48px;opacity:.18;border-radius:50%;background:linear-gradient(135deg,#60a5fa,#7c3aed);transform-origin:center;animation:ornRotate 8s linear infinite}
+.side-ornaments .o.star{width:34px;height:34px;background:linear-gradient(135deg,#f59e0b,#fb7185);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.side-ornaments .o.o2{background:linear-gradient(135deg,#34d399,#a7f3d0);animation-duration:10s}
+.side-ornaments .o.o3{background:linear-gradient(135deg,#fde68a,#fb7185);animation-duration:9s}
+@keyframes ornRotate{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(8deg)}100%{transform:translateY(0) rotate(0deg)}}
+
+
